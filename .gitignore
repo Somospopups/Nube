@@ -1,0 +1,26 @@
+# Base de datos local
+*.db
+*.sqlite
+*.sqlite3
+
+# Entornos virtuales
+.venv/
+venv/
+backend/.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Archivos de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Entregas y archivos temporales
+*.zip
+*.bak
+.DS_Store

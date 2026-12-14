@@ -1,0 +1,34 @@
+NUBE — PRIMERA ENTREGA (v1.0.0)
+====================================
+
+Qué incluye
+- Interfaz web (landing, registro, login y expediente).
+- API con espacios de trabajo, roles, pacientes, notas y auditoría.
+- Motor local de análisis de texto y confirmación de acciones.
+- Pruebas automatizadas del backend.
+
+CÓMO PUBLICAR EN GITHUB PAGES
+1. Extraé esta carpeta en una ubicación fija (por ejemplo, Documentos).
+2. Hacé doble clic en PUBLICAR.bat.
+3. Si Git no está instalado, se abre la página oficial del instalador.
+4. En la pestaña del navegador que abre Git Credential Manager, autorizá el acceso a GitHub.
+5. El script crea la rama main, sube el contenido y abre esta página:
+   https://github.com/Somospopups/Nube/settings/pages
+6. Ahí elegí:
+   Source: Deploy from a branch
+   Branch: main
+   Folder: /(root)
+   y pulsá Save.
+7. Abrí https://somospopups.github.io/Nube/ para confirmar que Pages publicó el sitio.
+
+Si el repositorio ya tenía contenido, el script se detiene sin sobrescribir nada.
+
+QUÉ NOTAR
+- El sitio es el frontend. La API que analiza el texto no corre en Pages: necesita un servidor (por ejemplo, el plan gratuito de Render) y una base Postgres (por ejemplo, Supabase). Ver README.md para conectar ambos.
+- En local, sin backend, la pantalla de acceso no abrirá un expediente; la interfaz lo indica en lugar de fingir.
+- No se incluyen claves ni contraseñas. Las credenciales del hosting se configuran fuera de este paquete.
+
+LÍMITES DE LA VERSIÓN
+- Dictado: por ahora se analiza el texto pegado o escrito. La captura desde el micrófono es el siguiente hito.
+- No envía WhatsApp ni correos. La confirmación de acciones ocurre siempre en la interfaz.
+- Plan gratuito: la base y el servicio pueden pausarse por inactividad.

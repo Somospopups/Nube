@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nube — Agente de voz y expediente para consultorios</title>
+  <meta name="description" content="Nube dicta consultas clínicas en español, organiza el texto en una nota estructurada y propone acciones concretas para confirmar. Sin tarjetas ni registros compartidos.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F6B5C'/%3E%3Cpath d='M14 32h6l5-14 8 28 7-20 5 12 4-6h6' fill='none' stroke='%23F4F2EC' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- ============ VISTA PÚBLICA ============ -->
+  <section id="authView" class="auth" aria-labelledby="authTitle">
+    <header class="site-head">
+      <a class="brand" href="/" aria-label="Nube, volver al inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 25h4l4-12 7 24 5-16 4 10 3-5h8"/>
+          </svg>
+        </span>
+        <span class="brand__name">Nube</span>
+      </a>
+      <span class="pill-trial">Piloto gratuito · sin tarjeta</span>
+    </header>
+
+    <main id="main" class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">Agente de voz · Expediente clínico</p>
+        <h1 id="authTitle">La consulta se dicta.<br><em>Lo demás, lo confirmás.</em></h1>
+        <p class="lede">
+          Nube escucha desde el celular o el micrófono de la PC, ordena el texto en una nota clínica
+          y separa las acciones concretas. Vos decidís qué se guarda: nada se escribe solo.
+        </p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--primary" id="heroRegister">Empezar con una prueba</button>
+          <a class="btn btn--quiet" href="#signin">Ya tengo una cuenta</a>
+        </div>
+        <ul class="features">
+          <li>
+            <span class="feature__num">01</span>
+            <div>
+              <strong>Dictado en español</strong>
+              <p>Funciona desde el teléfono o desde el navegador de la PC.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature__num">02</span>
+            <div>
+              <strong>Acciones separadas</strong>
+              <p>Cada orden se muestra como su propia tarjeta, con destinatario y valor.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature__num">03</span>
+            <div>
+              <strong>Expediente aislado</strong>
+              <p>Cada consultorio tiene sus pacientes y notas; ningún espacio ve el de otro.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="hero__aside" aria-label="Ejemplo de borrador analizado">
+        <div class="draft">
+          <div class="draft__top">
+            <span class="label">Borrador · ejemplo</span>
+            <span class="draft__time">12:42</span>
+          </div>
+          <div class="draft__wave" aria-hidden="true">
+            <svg viewBox="0 0 320 40" preserveAspectRatio="none">
+              <path d="M2 22h8l5-14 7 28 6-18 5 12 4-7h7l5-15 8 30 6-19 5 11 4-6h6l5-12 7 24 6-16 5 9 4-4h8"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="draft__title">Consulta inicial · paciente nuevo</h2>
+          <p class="draft__summary">Dolor en molar superior derecho al masticar. Sin fiebre. Antecedente de ortodoncia concluida.</p>
+          <div class="draft__meta">
+            <span class="priority priority--alta"><i></i>Alta</span>
+            <span class="tag">odontograma</span>
+            <span class="tag">presupuesto</span>
+          </div>
+          <div class="draft__actions">
+            <p class="label">Acciones propuestas</p>
+            <div class="mini-action">
+              <span class="check" aria-hidden="true"></span>
+              <span>Agendar control a las 3 semanas</span>
+            </div>
+            <div class="mini-action">
+              <span class="check" aria-hidden="true"></span>
+              <span>Enviar presupuesto a <b>Lucía</b></span>
+            </div>
+            <p class="draft__foot">Se guardan solo las que confirmes.</p>
+          </div>
+        </div>
+        <p class="aside__note">Ejemplo ilustrativo. No contiene datos de pacientes.</p>
+      </aside>
+    </main>
+
+    <section id="signin" class="signin" aria-labelledby="signinTitle">
+      <div class="signin__head">
+        <h2 id="signinTitle">Ingresá a tu consultorio</h2>
+        <p>Una cuenta, tus espacios. El aislamiento entre consultorios es por diseño.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Acceso">
+        <button role="tab" aria-selected="true" aria-controls="panelRegister" id="tabRegister" class="tab is-active" type="button">Crear cuenta</button>
+        <button role="tab" aria-selected="false" aria-controls="panelLogin" id="tabLogin" class="tab" type="button">Iniciar sesión</button>
+      </div>
+      <form id="registerForm" class="form" role="tabpanel" aria-labelledby="tabRegister" novalidate>
+        <div class="form__row">
+          <label for="regName">Nombre y apellido</label>
+          <input id="regName" name="full_name" autocomplete="name" required minlength="2">
+        </div>
+        <div class="form__row">
+          <label for="regEmail">Correo electrónico</label>
+          <input id="regEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form__row">
+          <label for="regPassword">Contraseña</label>
+          <input id="regPassword" name="password" type="password" autocomplete="new-password" required minlength="8">
+          <p class="hint">Mínimo 8 caracteres. La podés cambiar después.</p>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Crear mi cuenta</button>
+        <p id="registerMsg" class="form__msg" role="status"></p>
+      </form>
+      <form id="loginForm" class="form" role="tabpanel" aria-labelledby="tabLogin" hidden novalidate>
+        <div class="form__row">
+          <label for="loginEmail">Correo electrónico</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form__row">
+          <label for="loginPassword">Contraseña</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+        <p id="loginMsg" class="form__msg" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="site-foot">
+      <p>Nube · Piloto para consultorios. Los datos clínicos son sensibles: cada espacio de trabajo es privado y separado.</p>
+      <div class="popups-credit">
+        <a class="popups-credit__link" href="https://somospopups.github.io/Portfolio/" target="_blank" rel="noopener" aria-label="Desarrollado por POPUPS — visitar el portfolio">
+          <img class="popups-credit__logo" src="assets/popups-logo.png" alt="POPUPS">
+          <span class="popups-credit__copy">
+            <strong>Tu experiencia, a tu ritmo.</strong>
+            <small>Desarrollado por <b>POPUPS</b> ↗</small>
+          </span>
+        </a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div id="appView" hidden>
+    <header class="app-head">
+      <a class="brand" href="/" aria-label="Nube, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 25h4l4-12 7 24 5-16 4 10 3-5h8"/>
+          </svg>
+        </span>
+        <span class="brand__name">Nube</span>
+      </a>
+      <div class="app-head__right">
+        <label class="workspace-field">
+          <span class="label">Espacio</span>
+          <select id="workspaceSelect"></select>
+        </label>
+        <div class="user-field">
+          <span id="userEmail" class="user-field__email"></span>
+          <button type="button" id="logoutBtn" class="btn btn--quiet btn--sm">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="app-title">
+        <div>
+          <p class="eyebrow">Expediente clínico</p>
+          <h1 id="workspaceName">—</h1>
+        </div>
+        <button type="button" id="newWorkspaceBtn" class="btn btn--secondary btn--sm">
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
+          Nuevo espacio
+        </button>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="card composer" aria-labelledby="composerTitle">
+          <div class="card__head">
+            <h2 id="composerTitle">Nueva nota</h2>
+            <div class="card__tools">
+              <button type="button" id="cancelEditBtn" class="link-btn" hidden>Cancelar edición</button>
+              <span id="editingBadge" class="badge" hidden>Editando</span>
+            </div>
+          </div>
+          <form id="noteForm" novalidate>
+            <div class="form__row">
+              <label for="noteText">Texto de la consulta</label>
+              <textarea id="noteText" rows="9" placeholder="Dictá o pegá el texto de la consulta…"></textarea>
+            </div>
+            <div class="form__row form__row--split">
+              <label for="patientSelect">Paciente (opcional)</label>
+              <select id="patientSelect">
+                <option value="">Sin paciente</option>
+              </select>
+            </div>
+            <div class="composer__actions">
+              <button type="button" id="analyzeBtn" class="btn btn--secondary">
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10a6 6 0 0 1 12 0v4a6 6 0 1 1-12 0v-4Z"/><path d="M10 14v-4"/></svg>
+                Analizar
+              </button>
+              <button type="submit" id="saveBtn" class="btn btn--primary" disabled>Guardar nota</button>
+            </div>
+            <p class="hint">El texto se analiza en tu equipo; el audio no se sube en esta versión.</p>
+          </form>
+        </section>
+
+        <aside class="card preview" aria-labelledby="previewTitle">
+          <div class="card__head">
+            <h2 id="previewTitle">Borrador</h2>
+            <span id="previewState" class="badge badge--muted">Sin analizar</span>
+          </div>
+          <p id="previewEmpty" class="empty">Analizá una nota para ver el resumen y las acciones que podés confirmar.</p>
+          <div id="previewContent" hidden>
+            <p id="previewTitleText" class="preview__title"></p>
+            <dl class="facts">
+              <div>
+                <dt>Prioridad</dt>
+                <dd id="previewPriority"></dd>
+              </div>
+              <div>
+                <dt>Temas</dt>
+                <dd id="previewTopics"></dd>
+              </div>
+              <div>
+                <dt>Plazos</dt>
+                <dd id="previewDeadlines"></dd>
+              </div>
+            </dl>
+            <div class="preview__summary">
+              <h3>Resumen</h3>
+              <p id="previewSummary"></p>
+            </div>
+            <div class="actions">
+              <div class="actions__head">
+                <h3>Acciones propuestas</h3>
+                <div class="actions__tools">
+                  <button type="button" id="confirmAllBtn" class="link-btn">Confirmar todas</button>
+                  <span aria-hidden="true">·</span>
+                  <button type="button" id="clearAllBtn" class="link-btn">Quitar todas</button>
+                </div>
+              </div>
+              <ul id="actionList" class="action-list"></ul>
+              <p id="noActions" class="muted" hidden>No se detectaron acciones concretas. La nota se guardará sin acciones.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="notes" aria-labelledby="notesTitle">
+        <div class="notes__head">
+          <h2 id="notesTitle">Notas de este espacio</h2>
+          <span id="notesCount" class="count">0</span>
+        </div>
+        <div id="notesList" class="notes__list">
+          <p class="empty">Aún no hay notas. El primer dictado queda acá.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="workspaceDialog" class="dialog" aria-labelledby="workspaceDialogTitle">
+    <form id="workspaceForm" novalidate>
+      <h2 id="workspaceDialogTitle">Crear espacio de trabajo</h2>
+      <p class="dialog__hint">Un espacio por consultorio o por profesional. Varios profesionales del mismo consultorio pueden compartirlo e invitarse.</p>
+      <label for="workspaceNameInput">Nombre del espacio</label>
+      <input id="workspaceNameInput" maxlength="120" placeholder="Ej. Clínica Ortocentro" required>
+      <p id="workspaceMsg" class="form__msg" role="status"></p>
+      <menu>
+        <button type="button" id="workspaceCancel" class="btn btn--quiet">Cancelar</button>
+        <button type="submit" class="btn btn--primary">Crear espacio</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

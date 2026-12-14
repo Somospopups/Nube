@@ -1,0 +1,12 @@
+# Runtime
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+
+# Driver de Postgres. No afecta al funcionamiento local con SQLite; se usa
+# cuando DATABASE_URL apunta a una base gestionada en producción.
+psycopg[binary]>=3.1
+
+# Desarrollo y pruebas
+pytest>=8.0
+httpx>=0.27
